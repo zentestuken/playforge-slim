@@ -17,6 +17,8 @@ export class LoginPage extends xPage {
   readonly header = new SiteHeaderComponent(this.$("header"));
   readonly loginButton = this.$("[data-qa='login-button']");
   readonly loginEmail = this.$("[data-qa='login-email']");
+  readonly loginError = this.$(".login-form form p");
+  readonly loginForm = this.$(".login-form");
   readonly loginPassword = this.$("[data-qa='login-password']");
   readonly path = "/login";
   readonly signupButton = this.$("[data-qa='signup-button']");

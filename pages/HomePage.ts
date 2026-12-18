@@ -8,6 +8,7 @@ import { xPage } from "../framework/core/xPage";
 export class HomePage extends xPage {
   readonly featuredProducts = new ProductsCatalogComponent(this.$(".features_items"));
   readonly header = new SiteHeaderComponent(this.$("header"));
+  readonly loginSuccessLabel = this.$("text='You successfully logged in'");
   readonly heroHeading = this.$(".carousel-inner .item.active h1");
   readonly path = "/";
   readonly subscription = new SubscriptionFooterComponent(this.$("footer"));
