@@ -16,7 +16,7 @@ Review the test independently in an isolated context. Do not ask the user questi
 3. Each assertion checks an observable result that the confirmed scope named.
 4. The test is independent: it does not rely on execution order or on state left by another test.
 5. Waits are condition-based; flag fixed sleeps as flakiness risks.
-6. The spec compiles without TypeScript or lint errors.
+6. The spec compiles without TypeScript errors.
 
 ## Output
 Return a table with `Status`, `Finding`, `Evidence` (file and line), and `Required action` — one row per checked point — followed by a one-line verdict: `approve` or `needs-work`.

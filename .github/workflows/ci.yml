@@ -13,12 +13,18 @@ permissions:
 jobs:
   tests:
     runs-on: ubuntu-latest
+    # Locally these come from .env; in CI from repo variables and secrets.
+    env:
+      BASE_URL: ${{ vars.BASE_URL }}
+      TEST_USERNAME: ${{ secrets.TEST_USERNAME }}
+      TEST_PASSWORD: ${{ secrets.TEST_PASSWORD }}
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
         with:
           node-version: 22
       - run: npm ci
+      - run: npm run typecheck
       # The fixture has no running app: discovery proves the suite installs,
       # compiles, and is collectable in a clean runner. In a project with a
       # reachable app, this line becomes:
@@ -26,15 +32,17 @@ jobs:
       - run: npx playwright test --list
 
   review:
-    # Gate every entry point to the owner. On a public repo this stops anyone
-    # else from triggering OpenCode (and burning the API key) via a comment.
+    # Runs on every pull request, with no actor gate: PRs are opened only
+    # within this fork. If outside contributors can open PRs, add
+    # `if: github.actor == github.repository_owner` so only the owner's PRs
+    # spend the OpenCode API key.
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
       - name: OpenCode review
         uses: sst/opencode/github@latest
         with:
-          model: opencode-go/deepseek-v4-flash
+          model: opencode/deepseek-v4.1-flash-free
           use_github_token: true
           share: false
           prompt: |
@@ -45,7 +53,7 @@ jobs:
             3. Each assertion checks an observable result
             4. Tests are independent (no reliance on execution order or shared state)
             5. Waits are condition-based (no fixed sleeps)
-            6. The spec compiles without TypeScript or lint errors
+            6. The spec compiles without TypeScript errors
             Return a table with Status, Finding, Evidence (file and line),
             and Required action — one row per checked point — followed by
             a one-line verdict: approve or needs-work.
