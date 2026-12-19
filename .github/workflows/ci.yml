@@ -25,11 +25,9 @@ jobs:
           node-version: 22
       - run: npm ci
       - run: npm run typecheck
-      # The fixture has no running app: discovery proves the suite installs,
-      # compiles, and is collectable in a clean runner. In a project with a
-      # reachable app, this line becomes:
-      #   npx playwright install --with-deps && npx playwright test
-      - run: npx playwright test --list
+      # The config defines no projects, so Chromium is the only browser needed.
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test
 
   review:
     # Runs on every pull request, with no actor gate: PRs are opened only
@@ -54,15 +52,8 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
           PROMPT: |
-              Review this pull request's changed test files. Read each changed
-              spec, page object, and component. Check every point:
-              1. Placement and structure follow the project conventions
-              2. Selectors come from page objects or components, never inline
-              3. Each assertion checks an observable result
-              4. Tests are independent (no reliance on execution order or shared state)
-              5. Waits are condition-based (no fixed sleeps)
-              6. The spec compiles without TypeScript errors
-              Return a table with Status, Finding, Evidence (file and line),
-              and Required action — one row per checked point — followed by
-              a one-line verdict: approve or needs-work.
-              Post the table and verdict as a PR comment. Do not edit files.
+              Review this pull request's changed test files by following the
+              test-reviewer agent defined in this repository — AGENTS.md
+              reaches it directly or through the create-test pipeline's
+              review step. Post the reviewer's findings table and verdict
+              as a PR comment. Do not edit any files.
