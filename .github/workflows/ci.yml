@@ -39,26 +39,30 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+      # sst/opencode/github always installs the newest CLI, and OpenCode 2.x
+      # dropped the `github run` command that action calls. Install the last
+      # 1.x CLI (which still has it) and run it with the env vars the action
+      # would pass. Remove this once the upstream action works with 2.x.
+      - name: Install OpenCode CLI
+        run: npm install -g opencode-ai@1.19.6
       - name: OpenCode review
-        uses: sst/opencode/github@latest
-        with:
-          model: opencode/deepseek-v4.1-flash-free
-          use_github_token: true
-          share: false
-          prompt: |
-            Review this pull request's changed test files. Read each changed
-            spec, page object, and component. Check every point:
-            1. Placement and structure follow the project conventions
-            2. Selectors come from page objects or components, never inline
-            3. Each assertion checks an observable result
-            4. Tests are independent (no reliance on execution order or shared state)
-            5. Waits are condition-based (no fixed sleeps)
-            6. The spec compiles without TypeScript errors
-            Return a table with Status, Finding, Evidence (file and line),
-            and Required action — one row per checked point — followed by
-            a one-line verdict: approve or needs-work.
-            Post the table and verdict as a PR comment. Do not edit files.
-
+        run: opencode github run
         env:
+          MODEL: opencode/deepseek-v4.1-flash-free
+          USE_GITHUB_TOKEN: "true"
+          SHARE: "false"
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
+          PROMPT: |
+              Review this pull request's changed test files. Read each changed
+              spec, page object, and component. Check every point:
+              1. Placement and structure follow the project conventions
+              2. Selectors come from page objects or components, never inline
+              3. Each assertion checks an observable result
+              4. Tests are independent (no reliance on execution order or shared state)
+              5. Waits are condition-based (no fixed sleeps)
+              6. The spec compiles without TypeScript errors
+              Return a table with Status, Finding, Evidence (file and line),
+              and Required action — one row per checked point — followed by
+              a one-line verdict: approve or needs-work.
+              Post the table and verdict as a PR comment. Do not edit files.
