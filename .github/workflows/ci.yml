@@ -3,6 +3,12 @@ on:
   workflow_dispatch:
   pull_request:
 
+# One run per PR (or branch) at a time: a newer run cancels an in-progress one,
+# so a burst of pushes does not post several review comments.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 # Least privilege needed to read the code and post review comments.
 permissions:
   contents: read
@@ -57,5 +63,6 @@ jobs:
               Review this pull request's changed test files by following the
               test-reviewer agent defined in this repository — AGENTS.md
               reaches it directly or through the create-test pipeline's
-              review step. Post the reviewer's findings table and verdict
-              as a PR comment. Do not edit any files.
+              review step. Reply with only the reviewer's findings table and
+              verdict; do not post comments yourself (your reply is posted to
+              the PR automatically). Do not edit any files.
