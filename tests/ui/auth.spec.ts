@@ -1,6 +1,6 @@
 import { assertHidden, assertTextEquals, assertVisible } from "../../assertions";
 import { getConfig } from "../../framework/config/env";
-import { test } from "../../framework/fixtures/app.fixture";
+import { test, expect } from "../../framework/fixtures/app.fixture";
 import { HomePage } from "../../pages/HomePage";
 import { LoginPage } from "../../pages/LoginPage";
 
@@ -43,4 +43,10 @@ test("TC-2: wrong password shows an error message @ui", async ({ page }) => {
   await assertVisible(loginPage.loginError);
   await assertTextEquals(loginPage.loginError, INCORRECT_CREDENTIALS_MESSAGE);
   await loginPage.isOpened();
+});
+
+test('TC-99 error message styling', async ({ page }) => {
+  await page.goto('/login');
+  await page.waitForTimeout(3000);
+  await expect(page.locator('css=div.error')).toBeVisible();
 });
