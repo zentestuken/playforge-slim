@@ -10,7 +10,7 @@ function loadDotEnv(): void {
 
   if (!existsSync(envPath)) {
     process.stderr.write(
-      "\n[playforge] WARNING: .env file not found. Create a .env file in the project root and set BASE_URL.\n\n"
+      "\n[playforge] No .env file in the project root; using environment variables only.\n\n"
     );
     return;
   }
