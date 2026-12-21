@@ -18,14 +18,24 @@ This fixture contains TypeScript and Playwright test code. Protect readable test
 - Changes to test conventions require human review.
 
 ## Classification and Routing
-Before any non-trivial work, load and follow `instructions/manager.md`. It classifies the task, selects the correct pipeline or direct execution path, and enforces handoff verification and completion.
+- Before any non-trivial work, load and follow `instructions/manager.md`. It classifies the task, selects the correct pipeline or direct execution path, and enforces handoff verification and completion.
+- When a file under `test-cases/` is created or changed and the change was not made by the craft-test-cases pipeline in this session, follow the update-project-docs pipeline at `instructions/pipelines/update-project-docs.md` before reporting the task done.
+- When a spec file under `tests/` is created or changed, follow the update-project-docs pipeline at `instructions/pipelines/update-project-docs.md` for the feature whose test-case file the changed spec implements, before reporting the task done. Skip this when the changed spec implements no crafted test-case file.
+- Before answering any question about what is tested, covered, or already specified, read `docs/test-index.md` first, then the feature doc that the index names.
 
 ## Capability Registry
 - **create-test pipeline** (`instructions/pipelines/create-test.md`): sequences the creation of a new test from request to verified closure.
 - **clarify-test-scope skill** (`instructions/skills/clarify-test-scope.md`): turns an underspecified test request into a confirmed scope.
-- **craft-test-cases skill** (`instructions/skills/craft-test-cases.md`): derives concrete test cases from a confirmed scope.
+- **craft-test-cases pipeline** (`instructions/pipelines/craft-test-cases.md`): turns one requirement into technique-derived test cases saved under `test-cases/`, then propagates them into the documentation layers.
+- **update-project-docs pipeline** (`instructions/pipelines/update-project-docs.md`): propagates one saved test-case file into the domain, feature, and test-index documentation.
+- **parse-requirement skill** (`instructions/skills/parse-requirement.md`): normalizes a requirement into actors, input variables, and rules.
+- **apply-test-techniques skill** (`instructions/skills/apply-test-techniques.md`): derives test scenarios by explicit test-design techniques and assigns pyramid levels.
+- **produce-test-cases skill** (`instructions/skills/produce-test-cases.md`): assembles test cases and a coverage checklist into the saved deliverable.
+- **update-domain-knowledge skill** (`instructions/skills/update-domain-knowledge.md`): adds a feature's new terms, actors, and rules to `docs/domain/`.
+- **write-feature-doc skill** (`instructions/skills/write-feature-doc.md`): writes `docs/features/<feature-slug>.md` with requirement, cases, coverage, and implementation status.
+- **update-test-index skill** (`instructions/skills/update-test-index.md`): upserts the feature's row in `docs/test-index.md`.
 - **implement-test skill** (`instructions/skills/implement-test.md`): implements test cases as Playwright specs.
-- **task-complete skill** (`instructions/skills/task-complete.md`): closure reporting for non-trivial routed work.
+- **task-complete skill** (`instructions/skills/task-complete.md`): closure reporting for non-trivial routed work; checks the manager plan and the outermost pipeline's `Completion checks`.
 - **test-reviewer agent** (`instructions/agents/test-reviewer.md`): independent isolated-context review of changed test files.
 - **instruction-evaluator agent** (`instructions/agents/instruction-evaluator.md`): reviews instruction artifacts for quality and compliance.
 - **artifact-acceptance-tester agent** (`instructions/agents/artifact-acceptance-tester.md`): scenario-tests new or changed instruction artifacts.
