@@ -24,6 +24,8 @@ export class LoginPage extends xPage {
   readonly signupButton = this.$("[data-qa='signup-button']");
   readonly signupEmail = this.$("[data-qa='signup-email']");
   readonly signupName = this.$("[data-qa='signup-name']");
+  readonly lockout = this.$("[data-qa='login-lockout']");
+  readonly accountMenu = this.$("[data-qa='account-menu']");
 
   async isOpened(): Promise<void> {
     await expect(this.signupName).toBeVisible();

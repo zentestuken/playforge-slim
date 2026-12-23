@@ -1,32 +1,33 @@
----
-name: task-complete
-description: Close a pipeline run only when the result verifiably meets the original request.
----
-
 # Task Complete
-
+ 
 ## Purpose
-Close a pipeline run only when the result verifiably meets the original request.
-
+Decide whether a pipeline run may close. This is the mandatory final gate for every pipeline: it checks the produced result against the original request and the run's open findings, and it refuses closure when any check fails.
+ 
 ## When to run
-Run as the final step of the outermost pipeline of a routed run, after every earlier step has produced its output. A pipeline that ran nested inside another does not close on its own; the outermost pipeline closes once for the whole run.
-
+Run as the final step of every pipeline run, after every earlier step has produced its output, and before any message that reports the task as done.
+ 
+## Input
+- The original request, verbatim.
+- The steps the run executed, in order, with what each invoked.
+- The paths of the artifacts the run produced.
+- Every finding from the run's review step, with its status.
+ 
 ## Procedure
-1. Locate `Manager: manager - output below` in the conversation. If it is absent, refuse closure and require manager routing. From it take the outermost pipeline and the planned output artifacts, including those of every nested pipeline the run invoked.
-2. Restate the original request in one sentence.
-3. Generic check: every planned output artifact is present in the conversation, non-empty, and was produced in the planned order. Raw tool output does not count as an artifact.
-4. Pipeline check: run every item under `## Completion checks` in the outermost pipeline's file, then in the file of each nested pipeline that ran. List a check that does not apply to this run as skipped, with the reason. Never mark a check passed that was not observed.
-5. If any check fails, refuse closure, name the failing check, and hand back to the step that owns it.
-6. If all checks pass, produce the closure table and declare the task complete.
-
-## Output Contract
-Emit the closure table as a visible artifact:
-
-`Skill: task-complete - output below`
-
-Use exactly this three-column table:
-
-| Step | Skill / Agent | Comment |
-|------|---------------|---------|
-
-Every executed step, including steps of nested pipelines, must appear as a row. Skipped steps must appear with an explanation. The Comment column must reference each step's output artifact label. Do not add extra columns.
+1. Restate the original request in one sentence, then list every behavior, case ID, and checklist item it requires. Build this list from the request and the run's own design artifact — never from the implementing step's summary of what it did.
+2. Run all four checks below. For each, record the evidence you opened: a file path plus the line, table row, or case ID you read there. A check with no evidence is a failed check, not a passed one.
+   | # | Check | Passes when |
+   | --- | --- | --- |
+   | 1 | Requirement coverage | Every behavior the request named is traceable to a produced artifact |
+   | 2 | Case coverage | Every case ID in the run's design artifact appears in the implementation |
+   | 3 | Review findings | The review step returned a verdict and no finding is left open |
+   | 4 | Artifact existence | Every path the run reported exists and contains what the report claimed |
+3. Never accept a step's own report as evidence for its own check. "All cases implemented" is a claim; the spec file naming each case ID is evidence.
+4. If every check passes, close: report the table from step 2 and the line `Status: closed`.
+5. If any check fails, refuse: report the table, list only the failing checks, and for each name the step that owns the fix and the smallest correction that would pass it. End with the line `Status: refused`. Do not fix anything yourself and do not close a run you refused.
+6. After a correction, re-run all four checks, not only the failed ones — a correction can break a check that passed.
+7. Refuse at most three times for one run. On the third refusal, stop the run and escalate to the user with the outstanding checks; a loop that will not converge is a design problem, not a retry problem.
+ 
+## Output
+1. The run report, built from the step list in the Input: a table of `Step`, `Invoked items`, `Status`. This is a record of what the run did, never evidence for any check below.
+2. The gate table: `Check`, `Result`, `Evidence`, `Required action` — one row per check.
+3. One final line: `Status: closed` or `Status: refused`.
