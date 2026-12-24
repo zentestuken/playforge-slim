@@ -36,12 +36,12 @@ For the **create-test pipeline**, the expected artifacts in order are:
 - `Skill: clarify-test-scope - output below`
 - `Skill: craft-test-cases - output below`
 - `Skill: implement-test - output below`
-- `Agent: test-reviewer - output below`
+- `Agent: test-judge - output below`
 - `Skill: task-complete - output below`
 
 For **modify-test** (direct execution), the expected artifacts are:
 - `Skill: clarify-test-scope - output below`
-- `Agent: test-reviewer - output below`
+- `Agent: test-judge - output below`
 
 ### 4. Verify Handoff Artifacts
 

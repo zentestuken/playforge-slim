@@ -13,7 +13,7 @@ export interface BaseTestFixtures {
 
 export const test = base.extend<BaseTestFixtures, BaseWorkerFixtures>({
   fixtureServer: [
-    // eslint-disable-next-line no-empty-pattern
+     
     async ({}, use) => {
       const server = await startFixtureServer();
       await use(server);
@@ -21,7 +21,7 @@ export const test = base.extend<BaseTestFixtures, BaseWorkerFixtures>({
     },
     { scope: "worker" }
   ],
-  // eslint-disable-next-line no-empty-pattern
+   
   logger: async ({}, use) => {
     xLogger.resetForTesting();
     await use(xLogger);

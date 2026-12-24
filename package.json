@@ -11,7 +11,9 @@
     "test": "npm run test:ui",
     "test:ui": "playwright test tests/ui tests/unit --grep @ui",
     "report:html": "playwright show-report",
-    "report:allure": "allure generate allure-results --clean -o allure-report && allure open allure-report"
+    "report:allure": "allure generate allure-results --clean -o allure-report && allure open allure-report",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
@@ -21,7 +23,10 @@
     "allure-commandline": "2.38.1",
     "allure-playwright": "3.7.1",
     "eslint": "10.2.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-playwright": "^2.12.3",
     "globals": "17.5.0",
+    "prettier": "^3.10.3",
     "typescript": "6.0.2",
     "typescript-eslint": "8.58.2",
     "zod": "4.3.6"

@@ -10,6 +10,8 @@ export class PaginationComponent extends xComponent {
   readonly prevButton = this.root.locator("a[rel='prev']").first() as xLocator;
 
   async goToPage(pageNumber: number): Promise<void> {
+    // False positive: pageLink() returns a locator, not a Page; rule matches the "page" name.
+    // eslint-disable-next-line playwright/prefer-locator
     await this.pageLink(pageNumber).click();
   }
 

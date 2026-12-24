@@ -3,7 +3,7 @@ import { test } from "../../framework/fixtures/app.fixture";
 import { HomePage } from "../../pages/HomePage";
 import { LoginPage } from "../../pages/LoginPage";
 
-test.skip("user can log in and see the success message @ui", async ({ page }) => {
+test("user can log in and see the success message @ui", async ({ page }) => {
   const homePage = await new HomePage(page).open();
   await homePage.header.openSignupLogin();
 
